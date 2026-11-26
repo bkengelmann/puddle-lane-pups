@@ -190,6 +190,28 @@ h2 { font-family: var(--display); font-size: 22px; margin: 22px 0 10px; font-wei
 .hintBtn svg { width: 24px; height: 24px; }
 .hintBtn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 .hintBtn:disabled { opacity: .45; }
+/* ---------- Christmas match ---------- */
+.game.live.xmas { grid-column: 1 / -1; flex-direction: row; gap: 14px; min-height: 80px; background: #E8443A; color: #fff; }
+.game.xmas .ico { width: 56px; height: 56px; }
+.game .xt { display: flex; flex-direction: column; align-items: flex-start; text-align: left; font-size: 21px; line-height: 1.1; }
+.game .xt small { margin-top: 3px; opacity: .92; }
+.mHost .face { width: 60px; height: 60px; }
+.mHost .bubble { font-size: 17px; min-height: 48px; }
+.mInfo { text-align: center; color: var(--muted); font-weight: 800; font-size: 14px; margin: 10px 0 10px; }
+.mgrid { display: grid; gap: 8px; justify-content: center; }
+.mcard { display: block; width: var(--cw, 76px); height: var(--ch, 88px); padding: 0; border: 0; background: none; -webkit-perspective: 700px; perspective: 700px; }
+.mcard .in { position: relative; display: block; width: 100%; height: 100%; transition: transform .45s cubic-bezier(.3,1.25,.5,1); -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
+.mcard.up .in { transform: rotateY(180deg); }
+.mcard .bk, .mcard .fr { position: absolute; inset: 0; display: grid; place-items: center; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink); -webkit-backface-visibility: hidden; backface-visibility: hidden; overflow: hidden; }
+.mcard .bk { background-color: #E8443A; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 8v10M8.7 10.5l8.6 5M8.7 15.5l8.6-5' stroke='white' stroke-opacity='.4' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.mcard .bk::after { content: ""; position: absolute; inset: 5px; border: 2px dashed rgba(255,255,255,.6); border-radius: 9px; }
+.mcard .bk svg { width: 60%; height: auto; }
+.mcard .fr { background: #fff; transform: rotateY(180deg); }
+.mcard .fr svg { display: block; width: 88%; height: 88%; }
+.mcard.got .fr { background: #E6F4D6; }
+.mcard.got { animation: hop .5s ease-out .3s both; }
+.snow { position: fixed; top: -16px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgba(43,35,64,.25); z-index: 25; pointer-events: none; animation: snowfall linear forwards; }
+@keyframes snowfall { to { transform: translate(var(--dx, 0px), 110vh); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 
@@ -217,6 +239,10 @@ h2 { font-family: var(--display); font-size: 22px; margin: 22px 0 10px; font-wei
     <button class="game live" id="goSpell">
       <svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="12" width="13" height="16" rx="3" fill="#FF7A45" stroke="#2B2340" stroke-width="2.5"/><rect x="15.5" y="18" width="13" height="16" rx="3" fill="#2BB3A3" stroke="#2B2340" stroke-width="2.5"/><rect x="29" y="12" width="13" height="16" rx="3" fill="#FFFFFF" stroke="#2B2340" stroke-width="2.5"/><text x="8.5" y="25" text-anchor="middle" font-family="Sniglet, sans-serif" font-size="12" fill="#fff">a</text><text x="22" y="31" text-anchor="middle" font-family="Sniglet, sans-serif" font-size="12" fill="#fff">b</text><text x="35.5" y="25" text-anchor="middle" font-family="Sniglet, sans-serif" font-size="12" fill="#2B2340">c</text></svg>
       Spelling
+    </button>
+    <button class="game live xmas" id="goMatch">
+      <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="12" width="26" height="34" rx="5" fill="#3FA34D" stroke="#2B2340" stroke-width="3" transform="rotate(-9 17 29)"/><path d="M17 20 v18 M9.2 24.5 l15.6 9 M9.2 33.5 l15.6 -9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" transform="rotate(-9 17 29)"/><rect x="26" y="9" width="26" height="34" rx="5" fill="#fff" stroke="#2B2340" stroke-width="3" transform="rotate(9 39 26)"/><polygon points="39,15 41.6,22.4 49.5,22.6 43.2,27.4 45.5,35 39,30.5 32.5,35 34.8,27.4 28.5,22.6 36.4,22.4" fill="#FFD23F" stroke="#2B2340" stroke-width="2.2" stroke-linejoin="round" transform="rotate(9 39 26)"/></svg>
+      <span class="xt">Christmas Match<small>Flip two cards, find a pair</small></span>
     </button>
   </div>
 
@@ -293,6 +319,27 @@ h2 { font-family: var(--display); font-size: 22px; margin: 22px 0 10px; font-wei
   <div class="slots" id="spSlots"></div>
   <div class="tiles" id="spTiles"></div>
   <div class="spTools"><button class="hintBtn" id="spHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18 H15 M10 21 H14 M12 3 a6 6 0 0 1 3.5 10.9 Q15 15 15 16 H9 Q9 15 8.5 13.9 A6 6 0 0 1 12 3 Z" fill="#FFD23F" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>Help me</button></div>
+</section>
+
+<section id="matchHub" class="wrap screen" hidden>
+  <div class="bar">
+    <button class="round" id="mHubBack" aria-label="Back to home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h3>Christmas match</h3>
+    <button class="round" id="soundBtn7" aria-label="Sound on"></button>
+  </div>
+  <div class="levels" id="mLevels"></div>
+  <button class="bookBtn" id="mOpenBook">Sticker book <span id="mBookCount"></span></button>
+</section>
+
+<section id="matchPlay" class="wrap screen" hidden>
+  <div class="bar">
+    <button class="round" id="mBack" aria-label="Back to match levels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h3 id="mTitle"></h3>
+    <button class="round" id="soundBtn8" aria-label="Sound on"></button>
+  </div>
+  <div class="hostRow mHost"><div class="face" id="mFace"></div><div class="bubble" id="mBubble" aria-live="polite"></div></div>
+  <p class="mInfo" id="mInfo"></p>
+  <div class="mgrid" id="mGrid"></div>
 </section>
 
 <section id="book" class="wrap screen" hidden>
@@ -496,6 +543,7 @@ function critter(o) {
   // head wear
   if (o.hat === "bow") { poly([[28, -40], [10, -58], [12, -26]], "bow"); poly([[28, -40], [46, -58], [44, -24]], "bow"); C(28, -40, 6, "bowKnot"); }
   if (o.hat === "cap") { P("M-38 -26 Q-34 -66 0 -66 Q34 -66 38 -26 Z", "cap"); P("M16 -30 L64 -28 Q58 -18 16 -20 Z", "brim"); C(0, -64, 5, "capBtn"); }
+  if (o.hat === "santa") { P("M-44 -24 Q-40 -74 0 -80 Q38 -84 62 -58 Q44 -62 34 -54 Q44 -40 44 -24 Z", "santa"); P("M-50 -30 Q0 -46 50 -30 L50 -16 Q0 -32 -50 -16 Z", "santaBand"); C(64, -58, 11, "santaPom"); }
   if (o.hat === "flower") { var sx = -26, sy = -40; for (var i = 0; i < 5; i++) { var a = i * Math.PI * 2 / 5; C(sx + 9 * Math.cos(a), sy + 9 * Math.sin(a), 7, "petal"); } C(sx, sy, 6, "flowerMid"); }
   if (o.glasses) { out.push('<g class="d" fill="none" stroke="' + INK + '"><circle cx="-18" cy="-6" r="13"/><circle cx="18" cy="-6" r="13"/><path d="M-5 -8 Q0 -12 5 -8"/></g>'); }
   close();
@@ -615,7 +663,7 @@ function svgFor(page, fills, palette) {
 /* ================= Storage (best effort) ================= */
 var KEY = "puddle-lane-pups-v1";
 var store = { fills: {}, sound: true };
-try { var raw = localStorage.getItem(KEY); if (raw) { var s = JSON.parse(raw); if (s && typeof s === "object") { store.fills = s.fills || {}; store.sound = s.sound !== false; if (s.math && typeof s.math === "object") store.math = s.math; if (s.spell && typeof s.spell === "object") store.spell = s.spell; } } } catch (e) {}
+try { var raw = localStorage.getItem(KEY); if (raw) { var s = JSON.parse(raw); if (s && typeof s === "object") { store.fills = s.fills || {}; store.sound = s.sound !== false; if (s.math && typeof s.math === "object") store.math = s.math; if (s.spell && typeof s.spell === "object") store.spell = s.spell; if (s.xmas && typeof s.xmas === "object") store.xmas = s.xmas; } } } catch (e) {}
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
 /* ================= Sound ================= */
@@ -633,7 +681,7 @@ function pop(freq) {
 var SPK_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" fill="currentColor"/><path d="M16 9 Q19 12 16 15 M18.5 6.5 Q23 12 18.5 17.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 var SPK_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" fill="currentColor"/><path d="M16 9 L22 15 M22 9 L16 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 function drawSound() {
-  ["soundBtn", "soundBtn2", "soundBtn3", "soundBtn4", "soundBtn5", "soundBtn6"].forEach(function (id) {
+  ["soundBtn", "soundBtn2", "soundBtn3", "soundBtn4", "soundBtn5", "soundBtn6", "soundBtn7", "soundBtn8"].forEach(function (id) {
     var b = document.getElementById(id); b.innerHTML = store.sound ? SPK_ON : SPK_OFF;
     b.setAttribute("aria-label", store.sound ? "Sound on" : "Sound off");
   });
@@ -745,6 +793,8 @@ document.getElementById("soundBtn3").addEventListener("click", toggleSound);
 document.getElementById("soundBtn4").addEventListener("click", toggleSound);
 document.getElementById("soundBtn5").addEventListener("click", toggleSound);
 document.getElementById("soundBtn6").addEventListener("click", toggleSound);
+document.getElementById("soundBtn7").addEventListener("click", toggleSound);
+document.getElementById("soundBtn8").addEventListener("click", toggleSound);
 
 /* ================= Save as PNG ================= */
 var toastT;
@@ -816,7 +866,7 @@ document.getElementById("saveBtn").addEventListener("click", function () {
    Five levels, five questions a round. Big tap answers, a pup host, a kind retry
    with counting hints, gold stars for first tries, a sticker every round. */
 function $(id) { return document.getElementById(id); }
-var SCREENS = ["home", "color", "mathHub", "mathPlay", "book", "spellHub", "spellPlay"];
+var SCREENS = ["home", "color", "mathHub", "mathPlay", "book", "spellHub", "spellPlay", "matchHub", "matchPlay"];
 var mode = "math"; // which game the sticker book and the round-done card go back to
 function show(id) {
   SCREENS.forEach(function (s) { $(s).hidden = s !== id; });
@@ -970,7 +1020,13 @@ var STICKERS = [
   { id: "cake", name: "Cake", pic: "cake", tint: "#FFF1A8" },
   { id: "frog", name: "Frog", pic: "frog", tint: "#FFE0EE" },
   { id: "moon", name: "Moon", pic: "moon", tint: "#EFE6FB" },
-  { id: "crown", name: "Crown", pic: "crown", tint: "#FFE3C4" }
+  { id: "crown", name: "Crown", pic: "crown", tint: "#FFE3C4" },
+  { id: "xtree", name: "Christmas tree", pic: "xtree", tint: "#E6F4D6" },
+  { id: "xstocking", name: "Stocking", pic: "xstocking", tint: "#FFE3C4" },
+  { id: "xcane", name: "Candy cane", pic: "xcane", tint: "#FFE0EE" },
+  { id: "xgift", name: "Present", pic: "xgift", tint: "#FFF1A8" },
+  { id: "xsnowman", name: "Snowman", pic: "xsnowman", tint: "#DCE7FB" },
+  { id: "xginger", name: "Gingerbread pup", pic: "xginger", tint: "#FFF1D6" }
 ];
 function stickerArt(st) {
   if (st.cast) return faceSvg(st.cast);
@@ -985,8 +1041,12 @@ function stickerEl(st, have) {
   d.appendChild(disc); d.appendChild(l);
   return d;
 }
-function award(count) {
-  var have = M().stickers, missing = shuffle(STICKERS.filter(function (s) { return have.indexOf(s.id) < 0; })), got = missing.slice(0, count);
+function award(count, prefer) {
+  // stickers from this game's set come first when there are any left
+  var have = M().stickers, missing = STICKERS.filter(function (s) { return have.indexOf(s.id) < 0; });
+  function pref(s) { return !!prefer && prefer.indexOf(s.id) >= 0; }
+  missing = shuffle(missing.filter(pref)).concat(shuffle(missing.filter(function (s) { return !pref(s); })));
+  var got = missing.slice(0, count);
   got.forEach(function (s) { have.push(s.id); });
   return got;
 }
@@ -1105,11 +1165,11 @@ function confetti() {
 $("goMath").addEventListener("click", function () { pop(520); openHub(); });
 $("hubBack").addEventListener("click", function () { pop(360); goHome(); });
 $("playBack").addEventListener("click", function () { clearTimeout(nextT); pop(360); openHub(); });
-$("bookBack").addEventListener("click", function () { pop(360); if (mode === "spell") openSpellHub(); else openHub(); });
+$("bookBack").addEventListener("click", function () { pop(360); if (mode === "spell") openSpellHub(); else if (mode === "xmas") openMatchHub(); else openHub(); });
 $("openBook").addEventListener("click", function () { pop(520); openBook(); });
-$("againBtn").addEventListener("click", function () { pop(520); if (mode === "spell") startSpell(slv); else startRound(lvl); });
+$("againBtn").addEventListener("click", function () { pop(520); if (mode === "spell") startSpell(slv); else if (mode === "xmas") startMatch(mlv); else startRound(lvl); });
 $("doneBook").addEventListener("click", function () { pop(520); openBook(); });
-$("doneLevels").addEventListener("click", function () { $("mathDone").hidden = true; if (mode === "spell") openSpellHub(); else openHub(); });
+$("doneLevels").addEventListener("click", function () { $("mathDone").hidden = true; if (mode === "spell") openSpellHub(); else if (mode === "xmas") openMatchHub(); else openHub(); });
 $("sayBtn").addEventListener("click", function () { if (q) say(q.say); });
 $("sayBtn").innerHTML = SPK_ON;
 if (!canSpeak) $("sayBtn").hidden = true;
@@ -1408,6 +1468,222 @@ $("spHint").addEventListener("click", hint);
 $("spSay").addEventListener("click", function () { if (spW) say(wordSay()); });
 $("spSay").innerHTML = SPK_ON;
 if (!canSpeak) $("spSay").hidden = true;
+
+/* ================= Christmas match =================
+   Flip two cards, find the pairs. Four sizes, no timer, no losing.
+   Fewer moves earn more stars; every round earns a sticker, Christmas ones first. */
+var SANTA_PAINT = { santa: "#E8443A", santaBand: "#FFFFFF", santaPom: "#FFFFFF" };
+var SANTA_AT = { pippa: [50, 64, .56], biscuit: [50, 57, .5], gus: [50, 62, .58], papa: [48, 62, .55], mama: [50, 62, .55], granny: [50, 62, .55] };
+function santaFace(name) {
+  var p = SANTA_AT[name], pt = {}, k;
+  for (k in HOST_PAINT[name]) pt[k] = HOST_PAINT[name][k];
+  for (k in SANTA_PAINT) pt[k] = SANTA_PAINT[k];
+  out = []; paint = pt;
+  who(name, p[0], p[1], p[2], { body: false, hat: "santa" });
+  paint = null;
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="' + INK + '" stroke-linejoin="round" aria-hidden="true">' + out.join("") + "</svg>";
+}
+function icing(d) { return '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'; }
+// Christmas pictures, each in a 100 x 100 box (same kit as the spelling pictures)
+PIC.xtree = function () { return pr(43, 78, 14, 16, 2, "#8B5A3C") + pp("M50 16 L70 40 H61 L78 60 H66 L86 80 H14 L34 60 H22 L39 40 H30 Z", "#3FA34D") +
+  pc(42, 48, 4, "#E8443A") + pc(58, 55, 4, "#FFD23F") + pc(38, 70, 4, "#6EC6F2") + pc(63, 72, 4, "#E8443A") + pc(50, 64, 3.5, "#FF8FC2") +
+  '<polygon points="' + starPts(50, 15, 11) + '" fill="#FFD23F"' + PS + "/>"; };
+PIC.xstocking = function () { return pp("M40 8 Q32 -2 44 2", "") + pp("M36 22 H64 V54 L80 64 Q94 74 84 88 Q76 98 62 90 L38 74 Q30 68 32 58 Z", "#E8443A") +
+  pdot(46, 40, 3, "#fff") + pdot(57, 50, 3, "#fff") + pdot(44, 60, 3, "#fff") + pdot(68, 72, 3, "#fff") + pdot(80, 82, 3, "#fff") +
+  pr(30, 8, 40, 18, 7, "#fff") + pe(55, 17, 6, 3.4, "#3FA34D", -20) + pe(64, 17, 6, 3.4, "#3FA34D", 20) + pdot(60, 14, 3, "#E8443A"); };
+PIC.xcane = function () { var d = "M62 92 V38 Q62 14 44 14 Q28 14 28 30";
+  return '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="19" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#E8443A" stroke-width="12" stroke-dasharray="7 8"/>' +
+    pp("M62 62 Q48 52 46 60 Q48 68 62 62 Z", "#3FA34D") + pp("M62 62 Q76 52 78 60 Q76 68 62 62 Z", "#3FA34D") + pc(62, 62, 4, "#E8443A"); };
+PIC.xgift = function () { return pr(16, 44, 68, 46, 4, "#2BB3A3") + pr(10, 32, 80, 16, 4, "#6EC6F2") + pr(44, 32, 12, 58, 0, "#E8443A") +
+  pp("M50 32 Q30 12 22 22 Q20 32 50 32 Z", "#E8443A") + pp("M50 32 Q70 12 78 22 Q80 32 50 32 Z", "#E8443A") + pc(50, 31, 6, "#FF8FC2"); };
+PIC.xsnowman = function () { return pp("M30 62 L12 50 M70 62 L88 50 M14 51 l-5 -5 M86 51 l5 -5", "") + pc(50, 72, 23, "#fff") + pc(50, 38, 17, "#fff") +
+  pr(36, 50, 28, 8, 4, "#E8443A") + pr(54, 54, 9, 17, 3, "#E8443A") + pr(39, 6, 22, 16, 2, "#2B2340") + pr(32, 20, 36, 5, 2, "#2B2340") +
+  pdot(44, 35, 2.8) + pdot(56, 35, 2.8) + pp("M50 40 L63 43 L50 45 Z", "#FF8A2B") + pdot(50, 68, 3) + pdot(50, 79, 3); };
+PIC.xbell = function () { return pc(50, 80, 7, "#FFD23F") + pp("M50 18 Q28 20 28 46 Q28 62 16 74 H84 Q72 62 72 46 Q72 20 50 18 Z", "#FFD23F") + pp("M23 64 H77", "") +
+  pe(40, 40, 4, 9, "#FFF1A8", 15) + pp("M50 18 Q34 4 28 12 Q28 22 50 18 Z", "#E8443A") + pp("M50 18 Q66 4 72 12 Q72 22 50 18 Z", "#E8443A") + pc(50, 17, 5, "#E8443A"); };
+PIC.xwreath = function () {
+  var s = '<circle cx="50" cy="47" r="27" fill="none" stroke="' + INK + '" stroke-width="24"/><circle cx="50" cy="47" r="27" fill="none" stroke="#3FA34D" stroke-width="17"/>', i, a;
+  for (i = 0; i < 12; i++) { a = i * Math.PI / 6; s += pdot(f(50 + (i % 2 ? 22 : 32) * Math.cos(a)), f(47 + (i % 2 ? 22 : 32) * Math.sin(a)), 2.6, "#9BD33C"); }
+  for (i = 0; i < 7; i++) { a = -Math.PI / 2 + i * Math.PI * 2 / 7 + .45; s += pdot(f(50 + 27 * Math.cos(a)), f(47 + 27 * Math.sin(a)), 3.8, "#E8443A"); }
+  return s + pp("M50 77 Q34 65 28 75 Q30 87 50 77 Z", "#E8443A") + pp("M50 77 Q66 65 72 75 Q70 87 50 77 Z", "#E8443A") + pp("M47 79 L40 95 M53 79 L60 95", "") + pc(50, 77, 5, "#E8443A"); };
+PIC.xginger = function () { var c = "#C98A55";
+  return pe(31, 28, 8, 14, "#A86B42", 25) + pe(69, 28, 8, 14, "#A86B42", -25) +
+    pp("M40 44 Q24 46 18 54 Q14 64 26 64 L38 60 L33 84 Q32 94 42 92 L50 80 L58 92 Q68 94 67 84 L62 60 L74 64 Q86 64 82 54 Q76 46 60 44 Z", c) +
+    pe(50, 30, 20, 18, c) + eyes(43, 57, 27, 3) + pdot(50, 34, 3.4) + pp("M44 38 Q50 43 56 38") +
+    icing("M20 56 q3 4 6 0 M74 56 q3 4 6 0 M35 86 q3 4 6 0 M59 86 q3 4 6 0") + pc(50, 58, 3.4, "#E8443A") + pc(50, 70, 3.4, "#3FA34D"); };
+PIC.xstar = function () { return '<polygon points="' + starPts(50, 53, 38) + '" fill="#FFD23F"' + PS + "/>" + eyes(42, 58, 52, 3.4) + smile(50, 60, 7) + pp("M12 10 v12 M6 16 h12 M86 78 v12 M80 84 h12", ""); };
+PIC.xmitten = function () { return pp("M26 34 Q26 12 46 12 Q66 12 66 34 L67 52 Q76 40 84 46 Q92 54 82 64 L70 76 H28 Z", "#3B6FD8") + pr(22, 72, 52, 20, 7, "#fff") +
+  icing("M34 36 l5 -6 l5 6 l5 -6 l5 6 M34 54 l5 -6 l5 6 l5 -6 l5 6"); };
+PIC.xball = function () { return pp("M45 16 Q50 4 55 16", "") + pc(50, 56, 33, "#8A5CD6") + pp("M19 47 Q50 39 81 47 L82 61 Q50 53 18 61 Z", "#FFD23F") + pdot(34, 52, 3, "#E8443A") + pdot(50, 50, 3, "#2BB3A3") + pdot(66, 52, 3, "#E8443A") +
+  pr(41, 14, 18, 11, 3, "#FFD23F") + pe(37, 40, 5, 9, "#fff", 35); };
+
+var XMAS = [
+  { k: "xtree", name: "Christmas tree", cheer: "Two Christmas trees!" },
+  { k: "xstocking", name: "Stocking", cheer: "Two stockings!" },
+  { k: "xcane", name: "Candy cane", cheer: "Two candy canes!" },
+  { k: "xgift", name: "Present", cheer: "Two presents!" },
+  { k: "xsnowman", name: "Snowman", cheer: "Two snowmen!" },
+  { k: "xbell", name: "Jingle bell", cheer: "Two jingle bells!" },
+  { k: "xwreath", name: "Wreath", cheer: "Two wreaths!" },
+  { k: "xginger", name: "Gingerbread pup", cheer: "Two gingerbread pups!" },
+  { k: "xstar", name: "Star", cheer: "Two shiny stars!" },
+  { k: "xmitten", name: "Mitten", cheer: "Two cozy mittens!" },
+  { k: "xball", name: "Ornament", cheer: "Two ornaments!" },
+  { k: "f:pippa", name: "Pippa", cheer: "Pippa in a Santa hat!" },
+  { k: "f:biscuit", name: "Biscuit", cheer: "Biscuit in a Santa hat!" },
+  { k: "f:gus", name: "Gus", cheer: "Gus in a Santa hat!" },
+  { k: "f:papa", name: "Papa Otis", cheer: "Papa Otis in a Santa hat!" },
+  { k: "f:mama", name: "Mama Juniper", cheer: "Mama Juniper in a Santa hat!" },
+  { k: "f:granny", name: "Granny Fern", cheer: "Granny Fern in a Santa hat!" }
+];
+var XMAS_STICKERS = ["xtree", "xstocking", "xcane", "xgift", "xsnowman", "xginger"];
+var MATCH_LEVELS = [
+  { id: "m4", pairs: 4, host: "pippa", tint: "#FFE3C4", name: "Four pairs with Pippa", sub: "8 cards, nice and easy" },
+  { id: "m6", pairs: 6, host: "biscuit", tint: "#F3E3C7", name: "Six pairs with Biscuit", sub: "12 cards" },
+  { id: "m8", pairs: 8, host: "gus", tint: "#DCE7FB", name: "Eight pairs with Gus", sub: "16 cards" },
+  { id: "m10", pairs: 10, host: "papa", tint: "#FFF1A8", name: "Ten pairs with Papa Otis", sub: "20 cards, the big one!" }
+];
+var MISS = ["Not a match. Remember where they were!", "Oops! Try two more.", "So close! Keep looking.", "Hmm, not those. You can do it!"];
+function cardArt(k) { return k.indexOf("f:") === 0 ? santaFace(k.slice(2)) : picSvg(k, 4); }
+function flakeSvg() {
+  var d = "", i, a;
+  function arm(r, off, len) { var bx = 50 + r * Math.cos(a), by = 50 + r * Math.sin(a), b = a + off; return "M" + f(bx) + " " + f(by) + " L" + f(bx + len * Math.cos(b)) + " " + f(by + len * Math.sin(b)) + " "; }
+  for (i = 0; i < 6; i++) { a = i * Math.PI / 3 - Math.PI / 2; d += arm(0, 0, 34) + arm(18, .8, 11) + arm(18, -.8, 11) + arm(27, .8, 7) + arm(27, -.8, 7); }
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="' + d + '" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="7" fill="#fff"/></svg>';
+}
+var FLAKE = flakeSvg();
+function XS() {
+  var s = store.xmas;
+  if (!s || typeof s !== "object") s = store.xmas = {};
+  if (!s.best || typeof s.best !== "object") s.best = {};
+  return s;
+}
+function jingle() { [1318, 1568, 1976, 1568].forEach(function (fq, i) { setTimeout(function () { pop(fq); }, i * 85); }); }
+function snowfall() {
+  try { if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
+  for (var i = 0; i < 40; i++) {
+    var s = document.createElement("i"), sz = rnd(6, 14);
+    s.className = "snow"; s.style.left = rnd(0, 98) + "vw"; s.style.width = sz + "px"; s.style.height = sz + "px";
+    s.style.setProperty("--dx", rnd(-40, 40) + "px");
+    s.style.animationDuration = (2.8 + Math.random() * 2.4).toFixed(2) + "s";
+    s.style.animationDelay = (Math.random() * 1.8).toFixed(2) + "s";
+    document.body.appendChild(s);
+    setTimeout(function (el) { el.remove(); }.bind(null, s), 7500);
+  }
+}
+
+// ---- match hub ----
+function renderMatchHub() {
+  var box = $("mLevels"); box.innerHTML = "";
+  MATCH_LEVELS.forEach(function (lv) {
+    var b = document.createElement("button"); b.className = "level";
+    var best = XS().best[lv.id] || 0, stars = "";
+    for (var i = 0; i < 3; i++) stars += starIcon(i < best ? "gold" : "empty");
+    b.innerHTML = '<div class="face" style="--tint:' + lv.tint + '">' + santaFace(lv.host) + '</div><div class="txt"><b></b><small></small><div class="stars">' + stars + "</div></div>";
+    b.querySelector("b").textContent = lv.name; b.querySelector("small").textContent = lv.sub;
+    b.setAttribute("aria-label", lv.name + ". " + lv.sub + ". Best " + best + " of 3 stars.");
+    b.addEventListener("click", function () { pop(520); startMatch(lv); });
+    box.appendChild(b);
+  });
+  $("mBookCount").textContent = M().stickers.length + " of " + STICKERS.length;
+}
+function openMatchHub() { hush(); mode = "xmas"; clearTimeout(mT); mPending = null; renderMatchHub(); show("matchHub"); }
+
+// ---- match play ----
+var mlv = null, deck = [], mFirst = -1, mLock = false, mMoves = 0, mFound = 0, mT = 0, mPending = null;
+function startMatch(lv) {
+  mlv = lv; mode = "xmas"; clearTimeout(mT); mPending = null;
+  var faces = XMAS.filter(function (x) { return x.k.indexOf("f:") === 0; }), things = XMAS.filter(function (x) { return x.k.indexOf("f:") !== 0; });
+  var nf = Math.ceil(lv.pairs / 4), pick = shuffle(faces.slice()).slice(0, nf).concat(shuffle(things.slice()).slice(0, lv.pairs - nf));
+  deck = shuffle(pick.concat(pick).map(function (x) { return { x: x, up: false, got: false }; }));
+  mFirst = -1; mLock = false; mMoves = 0; mFound = 0;
+  $("mTitle").textContent = "Christmas match";
+  var face = $("mFace"); face.style.setProperty("--tint", lv.tint); face.innerHTML = santaFace(lv.host);
+  $("mathDone").hidden = true;
+  show("matchPlay");
+  buildMatch();
+  var hi = "Tap two cards. Can you find a pair?";
+  mBubble(hi); say(hi);
+}
+function mBubble(t) { $("mBubble").textContent = t; }
+function buildMatch() {
+  var G = $("mGrid"); G.innerHTML = "";
+  deck.forEach(function (c, i) {
+    var b = document.createElement("button"); b.className = "mcard";
+    b.innerHTML = '<span class="in"><span class="bk">' + FLAKE + '</span><span class="fr">' + cardArt(c.x.k) + "</span></span>";
+    b.addEventListener("click", function () { flipCard(i); });
+    G.appendChild(b);
+  });
+  drawMatch(); fitGrid();
+  setTimeout(fitGrid, 350);
+}
+function drawMatch() {
+  var bs = $("mGrid").children;
+  deck.forEach(function (c, i) {
+    var b = bs[i];
+    b.classList.toggle("up", c.up || c.got); b.classList.toggle("got", c.got);
+    b.setAttribute("aria-label", c.got ? c.x.name + ", matched" : c.up ? c.x.name : "Card " + (i + 1) + ", face down");
+  });
+  $("mInfo").textContent = "Pairs " + mFound + " of " + mlv.pairs + "  ·  Moves " + mMoves;
+}
+function settle() {
+  if (!mPending) return;
+  mPending.forEach(function (j) { deck[j].up = false; });
+  mPending = null; drawMatch();
+}
+function flipCard(i) {
+  var c = deck[i];
+  if (mLock || c.got || c.up) return;
+  if (mPending) { clearTimeout(mT); settle(); } // a quick tap during a miss turns those two back right away
+  c.up = true; pop(mFirst < 0 ? 600 : 720); drawMatch();
+  if (mFirst < 0) { mFirst = i; return; }
+  var a = deck[mFirst]; mMoves++;
+  if (a.x.k === c.x.k) {
+    a.got = c.got = true; a.up = c.up = false; mFound++; mFirst = -1;
+    drawMatch(); jingle();
+    var msg = c.x.cheer + (mFound < mlv.pairs ? "" : " You found them all!");
+    mBubble(msg); say(msg);
+    if (mFound === mlv.pairs) { mLock = true; mT = setTimeout(matchFinish, 1500); }
+  } else {
+    mPending = [mFirst, i]; mFirst = -1;
+    pop(260); mBubble(pickOne(MISS)); drawMatch();
+    mT = setTimeout(settle, 1100);
+  }
+}
+function fitGrid() {
+  var G = $("mGrid");
+  if ($("matchPlay").hidden || !deck.length || !G.clientWidth) return;
+  var W = G.clientWidth, H = window.innerHeight - G.getBoundingClientRect().top - 20, n = deck.length, gap = 8, best = null;
+  for (var c = 2; c <= 5; c++) {
+    if (n % c) continue;
+    var r = n / c, w = Math.min((W - gap * (c - 1)) / c, (H - gap * (r - 1)) / r / 1.15), score = w * (c >= 3 ? 1.1 : 1);
+    if (!best || score > best.s) best = { c: c, w: w, s: score };
+  }
+  var cw = Math.max(54, Math.min(140, Math.floor(best.w)));
+  G.style.gridTemplateColumns = "repeat(" + best.c + ", " + cw + "px)";
+  G.style.setProperty("--cw", cw + "px"); G.style.setProperty("--ch", Math.round(cw * 1.15) + "px");
+}
+window.addEventListener("resize", fitGrid);
+function matchFinish() {
+  var p = mlv.pairs, stars = mMoves <= p + Math.ceil(p * .75) ? 3 : mMoves <= p * 2 + 2 ? 2 : 1, s = XS();
+  s.best[mlv.id] = Math.max(s.best[mlv.id] || 0, stars);
+  var got = award(stars === 3 ? 2 : 1, XMAS_STICKERS);
+  persist();
+  var msg = stars === 3 ? "Wow! Every pair in just " + mMoves + " moves!" : stars === 2 ? "Great matching! You found every pair!" : "You did it! You found every pair!";
+  $("doneMsg").textContent = msg;
+  var face = $("doneFace"); face.style.setProperty("--tint", mlv.tint); face.innerHTML = santaFace(mlv.host);
+  $("doneStars").innerHTML = [0, 1, 2].map(function (i) { return starIcon(i < stars ? "gold" : "empty"); }).join("");
+  var box = $("doneStk"); box.innerHTML = "";
+  if (got.length) got.forEach(function (st) { var e = stickerEl(st, true), l = document.createElement("span"); l.className = "label"; l.textContent = "New sticker!"; e.insertBefore(l, e.firstChild); box.appendChild(e); });
+  else { var pz = document.createElement("div"); pz.className = "bookNote"; pz.textContent = "You have every sticker already!"; box.appendChild(pz); }
+  $("mathDone").hidden = false; mLock = false;
+  fanfare(); setTimeout(jingle, 650); snowfall();
+  say(msg + (got.length ? " You got a new sticker!" : ""));
+}
+$("goMatch").addEventListener("click", function () { pop(520); openMatchHub(); });
+$("mHubBack").addEventListener("click", function () { pop(360); hush(); goHome(); });
+$("mBack").addEventListener("click", function () { pop(360); openMatchHub(); });
+$("mOpenBook").addEventListener("click", function () { pop(520); openBook(); });
 
 /* ================= Start ================= */
 buildCrayons(); drawSound(); renderHosts(); renderPages(); syncTools();
